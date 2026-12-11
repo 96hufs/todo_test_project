@@ -31,8 +31,8 @@ Java + Spring Boot로 만들었고, 별도 DB 설치 없이 바로 실행됩니�
 # macOS / Linux
 ./mvnw spring-boot:run
 
-# Windows
-mvnw.cmd spring-boot:run
+# Windows (PowerShell, 명령 프롬프트 모두)
+.\mvnw.cmd spring-boot:run
 ```
 
 실행 후 브라우저에서 <http://localhost:8080> 을 열면 됩니다.
