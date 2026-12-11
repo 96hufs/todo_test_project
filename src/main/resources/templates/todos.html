@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>할 일 목록</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>할 일 목록</h1>
+
+    <form class="add-form" th:action="@{/todos}" th:object="${todoForm}" method="post">
+        <input type="text" th:field="*{title}" placeholder="무엇을 해야 하나요?" autofocus>
+        <button type="submit">추가</button>
+    </form>
+    <p class="error" th:if="${#fields.hasErrors('todoForm.title')}" th:errors="${todoForm.title}"></p>
+
+    <p class="summary" th:if="${!todos.isEmpty()}"
+       th:text="|전체 ${todos.size()}개 · 남은 일 ${#lists.size(todos.?[!completed])}개|"></p>
+
+    <ul class="todo-list">
+        <li th:each="todo : ${todos}" th:classappend="${todo.completed} ? 'done'">
+            <form th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post">
+                <button type="submit" class="check" th:title="${todo.completed} ? '미완료로 되돌리기' : '완료하기'"
+                        th:text="${todo.completed} ? '✔' : ''"></button>
+            </form>
+            <span class="title" th:text="${todo.title}">할 일</span>
+            <form th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post">
+                <button type="submit" class="delete" title="삭제">✕</button>
+            </form>
+        </li>
+    </ul>
+
+    <p class="empty" th:if="${todos.isEmpty()}">아직 할 일이 없어요. 위에서 추가해 보세요!</p>
+</main>
+</body>
+</html>
